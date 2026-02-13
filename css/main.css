@@ -1,0 +1,17 @@
+/* Esto va en tu archivo CSS o en el <head> de tus páginas */
+html, body {
+    height: 100%; /* Necesario para que el cuerpo ocupe todo el alto */
+}
+
+body {
+    display: flex;
+    flex-direction: column; /* Alinea los elementos en columna (Nav, Main, Footer) */
+}
+
+main, .container {
+    flex: 1 0 auto; /* Este comando hace que el contenido crezca y empuje al footer */
+}
+
+footer {
+    flex-shrink: 0; /* Asegura que el footer no se encoja */
+}

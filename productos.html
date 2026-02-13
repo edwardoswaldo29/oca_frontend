@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | OCA Showcase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 15px;
+        }
+
+        .hover-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .btn-primary {
+            background: #0d6efd;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+        }
+
+        .card-img-top {
+            transition: opacity 0.3s;
+        }
+
+        .hover-card:hover .card-img-top {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <main class="container my-5 flex-grow-1">
+        <header class="text-center mb-5">
+            <span class="badge bg-primary mb-2 px-3 py-2 rounded-pill">PORTAFOLIO</span>
+            <h1 class="fw-bold display-4 text-dark">Catálogo de Soluciones</h1>
+            <p class="text-muted mx-auto" style="max-width: 600px;">
+                Descubre nuestra selección de proyectos tecnológicos, con acceso directo a código fuente y
+                demostraciones en vivo.
+            </p>
+        </header>
+        <div class="d-flex justify-content-center gap-2 mb-5 flex-wrap">
+            <button class="btn btn-outline-primary active rounded-pill px-4"
+                onclick="filtrarCategoria(null, this)">Todos</button>
+            <button class="btn btn-outline-primary rounded-pill px-4" onclick="filtrarCategoria(1, this)">Landing Page</button>
+            <button class="btn btn-outline-primary rounded-pill px-4" onclick="filtrarCategoria(2, this)">E-commerce</button>
+            <button class="btn btn-outline-primary rounded-pill px-4" onclick="filtrarCategoria(3, this)">Dashboard</button>
+            <button class="btn btn-outline-primary rounded-pill px-4" onclick="filtrarCategoria(4, this)">Portafolio</button>
+        </div>
+        <div id="lista-productos-full" class="row g-4">
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-dark border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                <div class="modal-header border-0 px-4">
+                    <h5 class="modal-title text-white fw-bold" id="modalTitulo">Demostración</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="ratio ratio-16x9">
+                        <video id="videoPlayer" controls autoplay class="w-100"></video>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 bg-dark py-2">
+                    <small class="text-secondary">OCA Showcase Player v2.0</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

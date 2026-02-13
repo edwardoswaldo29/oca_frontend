@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCA Showcase | Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+        }
+        .card-video { transition: transform 0.3s; border: none; }
+        .card-video:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold">Desarrollo con Propósito</h1>
+            <p class="lead fs-4">Hola, soy Edward. Bienvenidos a mi espacio de innovación y tecnología.</p>
+            <div class="mt-4">
+                <a href="productos.html" class="btn btn-primary btn-lg px-5">Ver Catálogo Completo</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="container my-5">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="fw-bold mb-0">Proyectos Destacados</h2>
+                <p class="text-muted">Una pequeña muestra de mi trabajo reciente</p>
+            </div>
+            <a href="productos.html" class="text-decoration-none">Ver todos &rarr;</a>
+        </div>
+        
+        <div id="lista-productos-preview" class="row g-4">
+            </div>
+    </section>
+
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-dark border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                <div class="modal-header border-0 px-4">
+                    <h5 class="modal-title text-white fw-bold" id="modalTitulo">Demostración</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="ratio ratio-16x9">
+                        <video id="videoPlayer" controls autoplay class="w-100"></video>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 bg-dark py-2">
+                    <small class="text-secondary">OCA Showcase Player v2.0</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
