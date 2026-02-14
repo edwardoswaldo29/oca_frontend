@@ -1,23 +1,16 @@
-// js/auth.js
-console.log("El archivo auth.js ha sido cargado correctamente");
-
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('loginForm');
-    
+    const registroForm = document.getElementById('registroForm');
+
+    // --- LÓGICA DE LOGIN ---
     if (loginForm) {
-        console.log("Formulario encontrado, listo para escuchar el click");
-        
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
             const errorMsg = document.getElementById('mensajeError');
 
             try {
-                // Asegúrate que BASE_URL esté definido en api.js
-                console.log("Enviando datos a:", `${BASE_URL}/login`);
-
                 const response = await fetch(`${BASE_URL}/login`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -25,29 +18,52 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 const data = await response.json();
-                console.log("Respuesta:", data);
 
                 if (response.ok) {
-                    console.log("¡Login exitoso! Datos recibidos:", data);
+                    // Guardamos la info completa del usuario
+                    localStorage.setItem('userId', data.user.id);
+                    localStorage.setItem('username', data.user.username);
+                    localStorage.setItem('rol', data.user.rol);
+                    localStorage.setItem('is_admin', data.user.rol === 'admin' ? 'true' : 'false');
             
-                    // Verificamos si los datos existen antes de guardarlos
-                    const nombreUsuario = data.user ? data.user.username : "Admin";
-            
-                    localStorage.setItem('is_admin', 'true');
-                    localStorage.setItem('username', nombreUsuario);
-            
-                    console.log("Redirigiendo a dashboard...");
-                    window.location.href = 'dashboard.html';
+                    // Redirección inteligente
+                    window.location.href = data.user.rol === 'admin' ? 'dashboard.html' : 'index.html';
                 } else {
                     errorMsg.style.display = 'block';
-                    errorMsg.innerText = data.detail || "Error al iniciar sesión";
+                    errorMsg.innerText = data.detail || "Credenciales incorrectas";
                 }
             } catch (error) {
-                console.error("Error en la petición:", error);
-                alert("No se pudo conectar con la API de Render.");
+                console.error("Error:", error);
+                alert("Error de conexión con el servidor.");
             }
         });
-    } else {
-        console.error("ERROR: No se encontró el elemento con ID 'loginForm'");
+    }
+
+    // --- LÓGICA DE REGISTRO ---
+    if (registroForm) {
+        registroForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('reg_username').value;
+            const email = document.getElementById('reg_email').value;
+            const password = document.getElementById('reg_password').value;
+
+            try {
+                const response = await fetch(`${BASE_URL}/registro`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                if (response.ok) {
+                    alert("¡Cuenta creada! Ya puedes iniciar sesión.");
+                    location.reload(); // Para que el usuario vea el formulario de login
+                } else {
+                    const data = await response.json();
+                    alert(data.detail || "Error al registrar usuario");
+                }
+            } catch (error) {
+                console.error("Error:", error);
+            }
+        });
     }
 });
