@@ -23,30 +23,47 @@ function configurarNavbarYPrivacidad() {
     const username = localStorage.getItem('username');
     const rol = localStorage.getItem('rol');
 
-    // Elementos de la UI que deben ocultarse si no hay login
     const btnResenaGeneral = document.getElementById('btn-dejar-resena-container');
     const formContacto = document.getElementById('contactoForm');
 
     if (userId) {
-        // Navbar para logueados
-        let links = `<li class="nav-item"><span class="nav-link text-white">Hola, <b>${username}</b></span></li>`;
-        if (rol === 'admin') {
-            links += `<li class="nav-item"><a class="nav-link fw-bold text-info" href="dashboard.html">Panel Admin</a></li>`;
-        }
-        links += `<li class="nav-item"><button onclick="logout()" class="btn btn-sm btn-outline-danger ms-2">Salir</button></li>`;
-        navLinks.innerHTML += links;
+        // Navbar para logueados con DESPLEGABLE (Dropdown)
+        let links = `
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-person-circle"></i> Hola, <b>${username}</b>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="userDropdown" style="border-radius: 15px;">
+                    <li><h6 class="dropdown-header text-dark">Mi Cuenta</h6></li>
+                    <li><a class="dropdown-item" href="user.html"><i class="bi bi-gear me-2"></i> Ajustes de Cuenta</a></li>
+                    <li><a class="dropdown-item" href="user.html#productos"><i class="bi bi-bag-check me-2"></i> Mis Productos</a></li>
+        `;
 
-        // Mostrar botón de reseña si estamos en el index
+        // Si es admin, añadimos la opción al menú desplegable
+        if (rol === 'admin') {
+            links += `
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-info fw-bold" href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i> Panel Admin</a></li>
+            `;
+        }
+
+        // Botón de cerrar sesión dentro del menú
+        links += `
+                    <li><hr class="dropdown-divider"></li>
+                    <li><button onclick="logout()" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right me-2"></i> Salir</button></li>
+                </ul>
+            </li>
+        `;
+        
+        navLinks.innerHTML = links; // Usamos '=' para limpiar y poner el nuevo diseño
+
         if (btnResenaGeneral) btnResenaGeneral.classList.remove('d-none');
     } else {
         // Navbar para visitantes
-        navLinks.innerHTML += `<li class="nav-item"><a class="nav-link btn btn-outline-info text-info" href="login.html">Iniciar Sesión</a></li>`;
-        
-        // Ocultar botón de reseña si no está logueado
+        navLinks.innerHTML = `<li class="nav-item"><a class="nav-link btn btn-outline-info text-info px-4" href="login.html">Iniciar Sesión</a></li>`;
         if (btnResenaGeneral) btnResenaGeneral.classList.add('d-none');
     }
 
-    // Configurar el envío de contacto si existe el formulario
     formContacto?.addEventListener('submit', enviarContacto);
 }
 

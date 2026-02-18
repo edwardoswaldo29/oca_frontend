@@ -1,0 +1,52 @@
+/* Colores personalizados según tus instrucciones */
+.txt-blanco {
+    color: #ffffff !important;
+    font-weight: 600; /* Un poco de grosor para que destaque */
+}
+
+.txt-negro {
+    color: #000000 !important;
+    background-color: rgba(255, 255, 255, 0.8); /* Fondo sutil para que el texto negro sea legible sobre el fondo oscuro */
+    padding: 0 5px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Estilo para el Hero */
+/* Estilo para el Hero */
+.page-header {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('../img/hero-bg.jpg'); 
+    background-size: cover;
+    background-position: center;
+    /* BORRAMOS EL BORDER-BOTTOM PARA ELIMINAR LA LÍNEA AZUL */
+    border-bottom: none !important; 
+}
+
+/* El resto de tus estilos se mantienen igual */
+.txt-blanco {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.txt-negro {
+    color: #000000 !important;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 0 5px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Animaciones simples para que se vea premium */
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.animate-fade-in-delay {
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

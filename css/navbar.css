@@ -1,0 +1,25 @@
+/* Asegura que el desplegable flote sobre el contenido de la cuenta */
+.navbar {
+    z-index: 2000 !important;
+}
+
+.dropdown-menu {
+    background-color: #ffffff !important; /* Fondo blanco */
+    min-width: 220px;
+}
+
+/* Aplicando tu regla: Servicio tecnológicos en NEGRO */
+.dropdown-item {
+    color: #000000 !important;
+    font-weight: 500;
+}
+
+.dropdown-item:hover {
+    background-color: #f1f3f5;
+    color: #000000 !important;
+}
+
+/* Si usas el lema 'tecnología que impulsa tu crecimiento', forzamos BLANCO */
+.lema-empresa {
+    color: #ffffff !important;
+}

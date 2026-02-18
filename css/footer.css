@@ -1,0 +1,104 @@
+/* ===== FOOTER ===== */
+
+.footer-section {
+    background: #111;
+    color: #bbb;
+}
+
+.footer-title {
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.footer-text {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #bbb;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #2fa4d6;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    background: #0d0d0d;
+    font-size: 13px;
+}
+
+.terminos-link {
+    color: #2fa4d6;
+    text-decoration: none;
+}
+
+.terminos-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ===== ICONOS SOCIALES ===== */
+
+.social-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.social-circle {
+    width: 40px;
+    height: 40px;
+    background: #1c1c1c;
+    color: #bbb;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: 0.3s ease;
+    font-size: 18px;
+}
+
+.social-circle:hover {
+    background: #2fa4d6;
+    color: #fff;
+    transform: translateY(-4px);
+}
+/* ===== RESPONSIVE PARA CELULAR ===== */
+
+@media (max-width: 768px) {
+    .footer-section {
+        text-align: center; /* Centra los textos y títulos */
+    }
+
+    .footer-links {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centra la lista de enlaces */
+    }
+
+    .social-icons {
+        justify-content: center; /* Centra los círculos de redes sociales */
+        margin-top: 15px;
+    }
+    
+    .footer-title {
+        margin-bottom: 15px;
+    }
+}

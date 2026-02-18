@@ -1,0 +1,140 @@
+<style>
+    #chat-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; font-family: 'Segoe UI', Roboto, sans-serif; }
+    .chat-window { width: 350px; height: 500px; background: #f9f9f9; border-radius: 15px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); display: none; flex-direction: column; overflow: hidden; margin-bottom: 10px; }
+    .header { background: #007bff; color: white; padding: 15px; font-weight: bold; text-align: center; }
+    .body { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+    
+    .bot-msg { background: #e2e2e2; color: #333; padding: 12px; border-radius: 15px 15px 15px 0; align-self: flex-start; max-width: 85%; font-size: 14px; line-height: 1.4; }
+    .user-msg { background: #007bff; color: white; padding: 10px; border-radius: 15px 15px 0 15px; align-self: flex-end; font-size: 14px; }
+    
+    .highlight-white { color: white !important; font-weight: bold; }
+    .btn-black { background: #000 !important; color: #fff !important; border: none; padding: 12px; cursor: pointer; border-radius: 8px; text-align: left; font-size: 13px; font-weight: bold; width: 100%; margin-top: 5px; }
+    .btn-option { background: #fff; border: 1.5px solid #007bff; color: #007bff; padding: 10px; cursor: pointer; border-radius: 8px; font-size: 13px; text-align: left; width: 100%; margin-top: 5px; }
+    
+    /* Contenedor de entrada con botón enviar */
+    .input-area { display: none; padding: 10px; background: white; border-top: 1px solid #eee; gap: 5px; }
+    .input-area input { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 5px; outline: none; }
+    .btn-send { background: #007bff; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+</style>
+
+<div id="chat-container">
+    <div id="mi-chat" class="chat-window">
+        <div class="header">OCA Digital Assistant</div>
+        <div id="chat-content" class="body">
+            <div class="bot-msg">¡Hola! 👋 Bienvenido a nuestro espacio digital.<br><br>Soy tu asistente virtual. Estoy aquí para ofrecerte <span class="highlight-white">tecnología que impulsa tu crecimiento</span>.</div>
+            <div class="bot-msg">¿En qué puedo ayudarte hoy?</div>
+            <div id="opciones-dinamicas">
+                <button class="btn-black" onclick="flujoPrincipal('servicios')">🛠️ Consultar sobre <b>servicio tecnologicos</b></button>
+                <button class="btn-option" onclick="flujoPrincipal('digitalizar')">📈 Quiero digitalizar mi negocio</button>
+                <button class="btn-option" onclick="flujoPrincipal('soporte')">🆘 Soporte Técnico</button>
+                <button class="btn-option" onclick="flujoPrincipal('humano')">👤 Hablar con un humano</button>
+            </div>
+        </div>
+        <div id="area-entrada" class="input-area">
+            <input type="text" id="user-data" placeholder="Escribe aquí...">
+            <button class="btn-send" onclick="finalizarGuion()">Enviar</button>
+        </div>
+    </div>
+    <button id="chat-trigger" onclick="toggleChat()" style="width:60px; height:60px; border-radius:50%; background:#007bff; color:white; border:none; cursor:pointer; font-size:25px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); float:right;">💬</button>
+</div>
+
+<script>
+    // Globales
+    const chatContent = document.getElementById('chat-content');
+    const opcionesDiv = document.getElementById('opciones-dinamicas');
+    const entradaDiv = document.getElementById('area-entrada');
+
+    window.toggleChat = function() {
+        const v = document.getElementById('mi-chat');
+        v.style.display = (v.style.display === 'none' || v.style.display === '') ? 'flex' : 'none';
+    };
+
+    function addBotMsg(html) {
+        const div = document.createElement('div');
+        div.className = 'bot-msg';
+        div.innerHTML = html;
+        chatContent.appendChild(div);
+        chatContent.scrollTop = chatContent.scrollHeight;
+    }
+
+    function addUserMsg(text) {
+        const div = document.createElement('div');
+        div.className = 'user-msg';
+        div.innerText = text;
+        chatContent.appendChild(div);
+        chatContent.scrollTop = chatContent.scrollHeight;
+    }
+
+    // FLUJO PRINCIPAL
+    window.flujoPrincipal = function(opc) {
+        opcionesDiv.innerHTML = ""; // Limpiar opciones anteriores
+        
+        if(opc === 'servicios') {
+            addUserMsg("Consultar sobre servicios tecnológicos");
+            addBotMsg("¡Excelente elección! Nos especializamos en soluciones a medida.<br><br>¿Qué área te interesa potenciar?");
+            opcionesDiv.innerHTML = `
+                <button class="btn-option" onclick="subServicios('web')">🌐 Desarrollo Web / E-commerce</button>
+                <button class="btn-option" onclick="subServicios('auto')">⚙️ Automatización de procesos</button>
+                <button class="btn-option" onclick="subServicios('it')">🧠 Consultoría IT</button>
+            `;
+        } else if(opc === 'digitalizar') {
+            addUserMsg("Quiero digitalizar mi negocio");
+            addBotMsg("¡Excelente decisión! 🌎 Digitalizar tu negocio puede aumentar tus ventas y optimizar tus procesos.<br><br>¿Tu negocio es físico, online o ambos?");
+            opcionesDiv.innerHTML = `
+                <button class="btn-option" onclick="capturarLead('Negocio Físico')">Físico</button>
+                <button class="btn-option" onclick="capturarLead('Negocio Online')">Online</button>
+                <button class="btn-option" onclick="capturarLead('Ambos')">Ambos</button>
+            `;
+        } else if(opc === 'soporte') {
+            addUserMsg("Soporte Técnico");
+            addBotMsg("Entiendo 🔧 ¿Qué problema experimentas?");
+            opcionesDiv.innerHTML = `
+                <button class="btn-option" onclick="capturarLead('Web caída')">Página caída</button>
+                <button class="btn-option" onclick="capturarLead('Correos')">Problemas con correos</button>
+                <button class="btn-option" onclick="capturarLead('Otros')">Otros fallos</button>
+            `;
+        } else {
+            addUserMsg("Hablar con un humano");
+            addBotMsg("Claro 😊 Un asesor te atenderá personalmente.");
+            pedirContacto();
+        }
+    };
+
+    window.subServicios = function(tipo) {
+        opcionesDiv.innerHTML = "";
+        if(tipo === 'web') {
+            addUserMsg("Desarrollo Web / E-commerce");
+            addBotMsg("Perfecto 🙌 Un buen desarrollo web es la base del éxito digital. Podemos ayudarte con: ✔️Webs corporativas, ✔️E-commerce, ✔️SEO.<br><br>¿Ya tienes un proyecto o empiezas de cero?");
+        } else if(tipo === 'auto') {
+            addUserMsg("Automatización");
+            addBotMsg("Excelente decisión 🚀 Podemos ayudarte con: ✔️Bots, ✔️Automatización de ventas, ✔️Integración de sistemas.<br><br>¿Qué proceso te gustaría optimizar?");
+        } else if(tipo === 'it') {
+            addUserMsg("Consultoría IT");
+            addBotMsg("Clave estratégica 🙌 Te ayudamos con diagnóstico, seguridad informática y escalabilidad.<br><br>¿Necesitas acompañamiento completo?");
+        }
+        setTimeout(pedirContacto, 1000);
+    };
+
+    window.capturarLead = function(resp) {
+        addUserMsg(resp);
+        opcionesDiv.innerHTML = "";
+        addBotMsg("Perfecto 👍 Para diseñar tu estrategia personalizada:");
+        pedirContacto();
+    };
+
+    function pedirContacto() {
+        addBotMsg("📩 Déjanos tu correo electrónico o WhatsApp y un especialista te contactará en menos de 24 horas.");
+        entradaDiv.style.display = 'flex'; // Mostrar barra de escribir
+        chatContent.scrollTop = chatContent.scrollHeight;
+    }
+
+    window.finalizarGuion = function() {
+        const input = document.getElementById('user-data');
+        if(input.value.trim() !== "") {
+            addUserMsg(input.value);
+            input.value = "";
+            entradaDiv.style.display = 'none';
+            addBotMsg("¡Datos recibidos! ✅<br><br>Gracias por confiar en nosotros. Estamos listos para elevar tu proyecto al siguiente nivel. 🚀<br><br>¡Excelente día!");
+        }
+    };
+</script>

@@ -1,0 +1,58 @@
+/* Estilos para el Panel de Ajustes */
+.nav-pills .nav-link {
+    color: #495057;
+    text-align: left;
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: 0.3s;
+}
+
+.nav-pills .nav-link.active {
+    background-color: #0d6efd !important;
+    color: white !important;
+}
+
+.nav-pills .nav-link:hover:not(.active) {
+    background-color: #f1f4f9;
+}
+
+/* Opciones de Color de Fondo */
+.color-option {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, border 0.2s;
+}
+
+.color-option:hover {
+    transform: scale(1.1);
+    border: 2px solid #0d6efd;
+}
+
+/* Estilo de la Tabla de Productos */
+.table th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+/* Expandir el contenedor principal para que no se vea recortado */
+.ajustes-container {
+    min-height: 80vh; /* Ocupa el 80% de la altura de la pantalla */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* Darle más presencia a la tarjeta de contenido */
+.tab-content .card {
+    min-height: 450px; /* Altura mínima para la tarjeta de info */
+    padding: 2.5rem !important; /* Más espacio interno */
+}
+
+/* Mejorar el ancho de los inputs para que no se vean pequeños */
+.tab-pane .form-control {
+    padding: 12px;
+    font-size: 1rem;
+}

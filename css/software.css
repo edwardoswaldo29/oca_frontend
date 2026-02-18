@@ -1,0 +1,156 @@
+/* ===================================
+   CONFIGURACIÓN DE MARCA (COLORES)
+   =================================== */
+.servicios-tech {
+    color: #000000 !important;
+}
+
+.tech-crecimiento {
+    color: #ffffff !important;
+}
+
+/* ===================================
+   CORRECCIÓN DE TÍTULOS (VALORES Y EQUIPO)
+   =================================== */
+/* Esto elimina la doble línea y centra el subrayado azul */
+.text-center h2, .text-center h3 {
+    border-bottom: none !important;
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.text-center h2 span, .text-center h3 span {
+    color: #0d6efd; /* El azul de tu diseño */
+    position: relative;
+    display: inline-block;
+    text-decoration: none !important; /* Quita subrayado simple de HTML */
+}
+
+/* La línea decorativa única */
+.text-center h2 span::after, .text-center h3 span::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -12px;
+    transform: translateX(-50%);
+    width: 60px; /* Ancho fijo para que se vea igual que en tu mockup */
+    height: 4px;
+    background-color: #0d6efd;
+    border-radius: 10px;
+}
+
+/* ===================================
+   HERO HEADER: OFERTAS DE SOFTWARE
+   =================================== */
+.page-header {
+    background: #000000 !important;
+    padding: 140px 0 100px !important;
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+}
+
+.page-header h1 {
+    color: #000000 !important;
+    font-size: 4rem;
+    font-weight: 900;
+    position: relative;
+    z-index: 2;
+    /* Efecto de borde para lectura sobre negro */
+    text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff;
+}
+
+.page-header .lead {
+    color: #ffffff !important;
+    font-size: 1.2rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* ===================================
+   TARJETAS Y EFECTO POP-OUT
+   =================================== */
+.software-card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border: none;
+    margin-top: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.software-image-container {
+    position: relative;
+    padding: 15px;
+    z-index: 2;
+}
+
+.main-software-img {
+    width: 100%;
+    border-radius: 10px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    background: white;
+}
+
+/* Efecto levitación al hacer hover */
+.software-card:hover .main-software-img {
+    transform: translateY(-25px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.badge-oferta {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #2d328d;
+    color: white;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 5px;
+    z-index: 10;
+    transition: transform 0.4s ease;
+}
+
+.software-card:hover .badge-oferta {
+    transform: translateY(-25px);
+}
+
+/* ===================================
+   BOTONES Y BUSCADOR
+   =================================== */
+.search-input {
+    border-radius: 20px;
+    border: 1px solid #add8e6;
+    padding: 10px 20px;
+}
+
+html body .btn-primary {
+    background-color: #4a90e2 !important;
+    border: 2px solid #4a90e2 !important;
+    border-radius: 50px !important;
+    font-weight: 600 !important;
+    transition: 0.3s !important;
+}
+
+html body .btn-dark {
+    background-color: #343a40 !important;
+    border: 2px solid #343a40 !important;
+    border-radius: 50px !important;
+    font-weight: 600 !important;
+    transition: 0.3s !important;
+}
+
+html body .btn-primary:hover, html body .btn-dark:hover {
+    background-color: transparent !important;
+    color: inherit !important;
+}
+
+.tech-icons i {
+    font-size: 1.2rem;
+    margin: 0 5px;
+}

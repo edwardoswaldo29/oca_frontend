@@ -1,0 +1,217 @@
+/* ===== SECCIÓN ACERCA ===== */
+
+.acerca-section {
+    background-color: #f3f3f3;
+}
+
+.titulo-acerca {
+    font-size: 2.5rem;
+}
+
+.subtitulo-acerca {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+.linea-divisora {
+    width: 80px;
+    height: 3px;
+    background-color: #ccc;
+    margin-top: 20px;
+}
+
+.imagen-acerca {
+    max-width: 350px;
+}
+
+.texto-acerca {
+    color: #6c757d;
+    line-height: 1.8;
+}
+
+.boton-acerca {
+    background-color: #3aa1d8;
+    color: white;
+    padding: 12px 35px;
+    border-radius: 30px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.boton-acerca:hover {
+    background-color: #2c8dbf;
+    color: white;
+}
+
+/* ===== SECCIÓN CONFIANZA ===== */
+
+.confianza-section {
+    background-color: #f3f3f3;
+}
+
+.titulo-confianza {
+    font-size: 2.3rem;
+}
+
+.subtitulo-confianza {
+    color: #6c757d;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.linea-confianza {
+    width: 60px;
+    height: 3px;
+    background-color: #cfcfcf;
+    margin-top: 15px;
+}
+
+.confianza-card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 5px;
+    border: 1px solid #e0e0e0;
+    transition: 0.3s ease;
+    height: 100%;
+}
+
+.confianza-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.icono-circle {
+    width: 60px;
+    height: 60px;
+    background: #2fa4d6;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 24px;
+}
+
+/* ===== CALL TO ACTION ===== */
+
+.cta-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+        url('https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    padding: 120px 0;
+}
+
+.cta-text {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+.cta-btn {
+    background-color: #2fa4d6;
+    color: white;
+    padding: 14px 40px;
+    border-radius: 30px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.cta-btn:hover {
+    background-color: #238bb7;
+    color: white;
+    transform: translateY(-3px);
+}
+
+
+/*estilos para la seccion de proyectos*/
+    .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+        }
+
+        .card-video {
+            transition: transform 0.3s;
+            border: none;
+        }
+
+        .card-video:hover {
+            transform: translateY(-5px);
+        }
+
+        .btn-fav {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 10;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            color: #6c757d;
+            transition: all 0.2s;
+        }
+
+        .btn-fav.active {
+            color: #dc3545 !important;
+        }
+
+        .btn-fav.active i::before {
+            content: "\f415";
+        }
+        /* En tu archivo .css */
+
+        /* Estilo para el botón de la derecha */
+.btn-ver-todos {
+    position: absolute;
+    right: 0;
+    font-weight: 500;
+    padding: 8px 15px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-ver-todos:hover {
+    color: #0d6efd !important;
+    background-color: rgba(13, 110, 253, 0.05);
+    border-radius: 8px;
+    padding-right: 20px; /* Pequeño efecto de movimiento */
+}
+
+/* Ajuste para que en móviles el link no se encime al título */
+@media (max-width: 768px) {
+    .d-flex.align-items-center.mb-5 {
+        flex-direction: column;
+    }
+    .btn-ver-todos {
+        position: static;
+        margin-top: 15px;
+    }
+}
+@media (max-width: 768px) {
+    /* Seleccionamos el contenedor del botón */
+    .boton-acerca {
+        display: block;      /* Cambia de inline-block a block */
+        width: fit-content;  /* Ajusta el ancho al texto */
+        margin: 20px auto;   /* Centra horizontalmente con 'auto' */
+        text-align: center;
+    }
+
+    /* Si quieres que los párrafos de la imagen también se centren */
+    .contenedor-donde-esta-el-boton { 
+        text-align: center; 
+    }
+}

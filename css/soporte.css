@@ -1,0 +1,141 @@
+/* ===================================
+   HERO HEADER: OFERTAS DE SOFTWARE
+   (FONDO NEGRO / TEXTO NEGRO)
+   =================================== */
+.page-header {
+    background-color: #000000 !important; /* Fondo negro puro forzado */
+    background: #000000 !important;
+    padding: 140px 0 100px !important;
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+    display: block;
+}
+
+/* Requisito: 'Ofertas De Software' debe ser NEGRO */
+.page-header h1, 
+.page-header h1.animate-fade-in, 
+.page-header h1.display-3 {
+    color: #000000 !important; /* Texto Negro */
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+    /* Efecto de borde blanco para resaltar sobre el fondo negro */
+    text-shadow: 
+        -1px -1px 0 #ffffff,  
+         1px -1px 0 #ffffff,
+        -1px  1px 0 #ffffff,
+         1px  1px 0 #ffffff;
+}
+
+.page-header .lead {
+    color: #ffffff !important;
+    font-size: 1.2rem;
+    opacity: 0.9;
+    position: relative;
+    z-index: 2;
+}
+
+/* Partículas y Capas de Fondo */
+.header-particles {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%) !important;
+    z-index: 0;
+    opacity: 0.6;
+}
+
+.page-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Breadcrumb en blanco para contraste */
+.breadcrumb-item a {
+    color: rgba(255, 255, 255, 0.6) !important;
+    text-decoration: none;
+}
+
+.breadcrumb-item.active {
+    color: #ffffff !important;
+}
+
+/* ===================================
+   SECCIÓN DE CONTENIDO (FONDO CLARO)
+   =================================== */
+
+/* Requisito: 'Tecnología que impulsa tu crecimiento' debe ser blanco */
+.section-title-white {
+    color: #ffffff !important;
+    background-color: #000000;
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 50px;
+    margin-bottom: 40px;
+}
+
+.divider {
+    width: 60px;
+    height: 3px;
+    background-color: #dee2e6;
+    margin: 10px auto;
+}
+
+/* ===================================
+   ESTILO DE LAS TARJETAS (SERVICE FEATURES)
+   =================================== */
+.service-feature-card {
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-radius: 12px;
+    background-color: #ffffff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    padding: 30px;
+    text-align: left;
+}
+
+.service-feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+/* Círculos de los Iconos */
+.icon-circle {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Paleta de colores para los círculos */
+.bg-light-pink   { background-color: #fff0f3; }
+.bg-light-orange { background-color: #fff8ed; }
+.bg-light-blue   { background-color: #edf5ff; }
+.bg-soft-green   { background-color: #e8f5e9; }
+.bg-soft-cyan    { background-color: #e0f7fa; }
+.bg-soft-purple  { background-color: #f3e5f5; }
+.bg-soft-pink    { background-color: #fce4ec; }
+.bg-soft-yellow  { background-color: #fffde7; }
+.bg-soft-blue    { background-color: #e3f2fd; }
+
+.icon-circle i {
+    font-size: 1.5rem;
+}
+
+.service-feature-card h5 {
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.service-feature-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}

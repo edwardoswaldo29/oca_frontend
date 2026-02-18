@@ -1,0 +1,80 @@
+/* ===================================
+   SECCIÓN CONTACTO
+   =================================== */
+.contacto-section {
+    background-color: #ffffff;
+}
+
+/* Tarjeta de Información Izquierda */
+.contacto-info-card {
+    background: #dad8d8;
+    color: #080808;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.contacto-icon-box {
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.15);
+    color: #0d6efd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.3rem;
+}
+
+/* Estilo para el texto blanco específico de tu perfil */
+.txt-blanco-alt {
+    color: #0d6efd; /* Cambiado a azul para resaltar en fondo blanco */
+    font-weight: 600;
+}
+
+/* Botones de redes sociales */
+.social-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    color: rgb(64, 134, 240);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    background: #0d6efd;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Estilo del Formulario */
+.contacto-form .form-control {
+    border-radius: 10px;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    background-color: #f8f9fa;
+    transition: 0.3s;
+}
+
+.contacto-form .form-control:focus {
+    background-color: #ffffff;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+}
+
+.contacto-form .btn-primary {
+    border-radius: 10px;
+    background-color: #0d6efd;
+    border: none;
+    transition: 0.3s;
+}
+
+.contacto-form .btn-primary:hover {
+    background-color: #0b5ed7;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+}

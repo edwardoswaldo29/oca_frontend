@@ -1,0 +1,499 @@
+/* ===================================
+   HERO HEADER: SOBRE NOSOTROS (CORREGIDO)
+   =================================== */
+
+/* ELIMINAR CURVAS (Forzado) */
+.page-header::after, 
+.page-header::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* ELIMINAR ESPACIO CON NAVBAR */
+nav.navbar, 
+.navbar {
+    margin-bottom: 0 !important;
+}
+
+.page-header {
+    background-color: #000000 !important;
+    background: #000000 !important;
+    margin-top: 0 !important;
+    padding: 120px 0 !important; 
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+    display: block;
+    width: 100%;
+    /* Asegura que el borde inferior sea recto */
+    border-radius: 0 !important; 
+}
+
+/* CONTENEDOR ANCHO */
+.page-header .container {
+    max-width: 95% !important; 
+    position: relative;
+    z-index: 10;
+}
+
+/* TÍTULO Y COLORES PERSONALIZADOS */
+.page-header h1 {
+    color: #ffffff !important;
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+/* 'servicio tecnologicos' en NEGRO con borde blanco */
+.txt-negro {
+    color: #000000 !important;
+    display: inline-block;
+    text-shadow: 
+        -1px -1px 0 #ffffff,  
+         1px -1px 0 #ffffff,
+        -1px  1px 0 #ffffff,
+         1px  1px 0 #ffffff;
+}
+
+/* 'tecnologia que impulsa tu crecimiento' en BLANCO */
+.txt-blanco {
+    color: #ffffff !important;
+}
+
+.page-header .lead {
+    color: #ffffff !important;
+    font-size: 1.4rem;
+    max-width: 900px;
+    margin: 20px auto 0;
+    opacity: 0.9;
+}
+
+/* efecto suave de separación abajo */
+.page-header::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: #f8f9fa;
+    border-top-left-radius: 50% 40px;
+    border-top-right-radius: 50% 40px;
+}
+
+.about-section {
+    background-color: #f8f9fa;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+}
+
+
+
+.section-text {
+    max-width: 700px;
+    margin: 20px auto 0;
+    color: #6c757d;
+}
+
+.about-card {
+    background: #fff;
+    padding: 40px 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-8px);
+}
+
+.about-icon {
+    width: 70px;
+    height: 70px;
+    background: #0d6efd;
+    color: white;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 18px;
+}
+
+.about-card h4 {
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    color: #6c757d;
+}
+
+
+/* ===== MISION Y VISION ===== */
+
+.mv-section {
+    background: #f2f2f2;
+}
+
+.mv-card {
+    background: linear-gradient(135deg, #3a7bd5, #2c5fb8);
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+}
+
+.mv-card:hover {
+    transform: translateY(-5px);
+}
+
+.mv-card i {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.mv-card h4 {
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* =========================================
+   TIMELINE SECTION - CÓDIGO FINAL CORREGIDO
+   ========================================= */
+
+.timeline {
+    position: relative;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px 0;
+}
+
+/* Línea central vertical */
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 100%;
+    background: #0d6efd;
+    z-index: 1;
+}
+
+/* Contenedor base de cada item (ocupa el 50% del ancho) */
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 20px 40px;
+    box-sizing: border-box;
+    z-index: 2;
+}
+
+/* Items a la IZQUIERDA */
+.timeline-item.left {
+    left: 0;
+    text-align: right;
+}
+
+/* Items a la DERECHA */
+.timeline-item.right {
+    left: 50%;
+    text-align: left;
+}
+
+/* ICONO: El secreto está en el 'left' según el lado */
+.timeline-icon {
+    position: absolute;
+    top: 40px;
+    width: 45px;
+    height: 45px;
+    background: #0d6efd;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    z-index: 3;
+    box-shadow: 0 0 0 4px #fff; /* Crea un borde blanco para que no toque la línea */
+}
+
+/* Posición del icono si el item es LEFT */
+.timeline-item.left .timeline-icon {
+    right: -22.5px; /* Mitad del ancho del icono hacia afuera */
+}
+
+/* Posición del icono si el item es RIGHT */
+.timeline-item.right .timeline-icon {
+    left: -22.5px; /* Mitad del ancho del icono hacia afuera */
+}
+
+/* CARD / CONTENIDO */
+.timeline-content {
+    position: relative;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.timeline-date {
+    display: block;
+    font-weight: bold;
+    color: #0d6efd;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+/* FLECHAS INDICADORAS (Opcional) */
+.timeline-content::after {
+    content: "";
+    position: absolute;
+    top: 30px;
+    border-style: solid;
+    width: 0;
+    height: 0;
+}
+
+.timeline-item.left .timeline-content::after {
+    right: -10px;
+    border-width: 10px 0 10px 10px;
+    border-color: transparent transparent transparent #fff;
+}
+
+.timeline-item.right .timeline-content::after {
+    left: -10px;
+    border-width: 10px 10px 10px 0;
+    border-color: transparent #fff transparent transparent;
+}
+/*SESION DE NUESTRO EQUIPO*/
+/* --- Estilos Generales --- */
+.section-title span {
+    padding-bottom: 5px;
+}
+
+/* --- Estilos Valores --- */
+.valor-card {
+    transition: all 0.3s ease;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
+
+.valor-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background-color: #0d6efd;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 1.5rem;
+}
+
+/* --- Estilos Equipo --- */
+/* --- Títulos con línea centrada --- */
+.title-underline {
+    position: relative;
+    display: inline-block;
+}
+/* 1. LIMPIEZA TOTAL: Eliminamos cualquier borde previo */
+/* Estilo unificado para que la línea siempre esté debajo del bloque */
+.section-title.title-underline {
+    position: relative;
+    display: inline-block; /* Permite que el contenedor se ajuste al texto */
+    padding-bottom: 15px;  /* Espacio extra para que la línea no pegue */
+    margin-bottom: 20px;
+}
+
+.section-title.title-underline::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;             /* Ahora el padding-bottom del H2 controla la distancia */
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: #0d6efd !important;
+    border-radius: 5px;
+}
+
+/* Ajuste para móviles: fuerza a que el bloque ocupe el ancho y la línea se centre */
+@media (max-width: 768px) {
+    .section-title.title-underline {
+        display: block; 
+        width: 100%;
+    }
+}
+
+/* 3. COLORES DE MARCA SOLICITADOS */
+.txt-blanco {
+    color: #ffffff !important;
+}
+
+.txt-negro {
+    color: #000000 !important;
+    display: inline-block;
+    text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff;
+}
+
+/* --- Tarjetas de Equipo Estilo Imagen --- */
+.equipo-card {
+    border-radius: 15px;
+    background-color: #fff;
+    /* Sombra muy suave como en la foto */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+    transition: transform 0.3s ease;
+    border: none;
+}
+
+.equipo-card:hover {
+    transform: translateY(-5px);
+}
+
+/* El bloque azul del avatar */
+.equipo-img-azul {
+    background-color: #4382c4; /* El tono exacto de azul de tu imagen */
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px; /* Crea el efecto de marco blanco alrededor */
+    border-radius: 12px;
+}
+
+.equipo-img-azul i {
+    font-size: 100px; /* Icono grande y blanco */
+    color: white;
+}
+
+/* Ajustes de texto */
+.equipo-card h5 {
+    font-size: 1.1rem;
+    color: #111;
+}
+
+.equipo-card .text-primary {
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+/* Iconos de Redes Sociales alineados */
+.social-links a {
+    color: #444;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    color: #0d6efd;
+    transform: scale(1.2);
+}
+
+
+/* --- Estilos para la sección ¿Por qué elegirnos? --- */
+.elegir-card {
+    border: none;
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    /* Borde lateral azul como en la imagen */
+    border-left: 4px solid #0d6efd; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.elegir-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.elegir-icon {
+    font-size: 1.5rem;
+    color: #0d6efd;
+    min-width: 40px;
+    display: flex;
+    justify-content: center;
+    padding-top: 5px;
+}
+
+.elegir-card h5 {
+    color: #111;
+    font-size: 1.1rem;
+}
+
+/* Reutilizamos el underline si no lo tienes en tu archivo global */
+.title-underline {
+    position: relative;
+    display: inline-block;
+}
+.title-underline::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 4px;
+    background-color: #0d6efd;
+    border-radius: 2px;
+}
+
+.about-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra el contenido verticalmente si una tiene menos texto */
+    height: 100%;
+    /* Tus estilos anteriores de sombras y bordes se mantienen */
+}
+/* =========================================
+   RESPONSIVE (Móviles y Tablets)
+   ========================================= */
+
+@media (max-width: 768px) {
+    /* La línea se mueve a la izquierda */
+    .timeline::before {
+        left: 20px;
+        transform: none;
+    }
+
+    /* Los items ocupan todo el ancho */
+    .timeline-item {
+        width: 100%;
+        padding-left: 60px;
+        padding-right: 20px;
+        left: 0 !important;
+        text-align: left !important;
+    }
+
+    /* El icono se alinea con la línea de la izquierda */
+    .timeline-icon {
+        left: -2.5px !important; /* Ajuste para centrar sobre la línea en 20px */
+        top: 30px;
+    }
+
+    /* Ocultar flechas en móvil para limpiar el diseño */
+    .timeline-content::after {
+        display: none;
+    }
+}
